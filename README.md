@@ -32,3 +32,13 @@
 - Só factos comprovados, cada um com uma fonte consultável.
 - Muitas perguntas vêm dos registos verificados do Hoje CV, com a mesma fonte.
 - Pergunta, opções e explicação em PT-PT, com tradução em inglês.
+
+## Direitos e utilização
+
+© 2026 Marco Stiehl. Todos os direitos reservados.
+
+- As perguntas, as opções, as explicações e as traduções do Quiz CV estão protegidas por direitos de autor.
+- Podes jogar, partilhar o teu resultado e mostrar o jogo a quem quiseres.
+- Não é permitido copiar o conteúdo, extraí-lo com programas automáticos (scraping) nem republicá-lo, no todo ou em parte, sem autorização escrita do autor.
+- Os factos em si têm fonte pública e podes consultá-la; o que é protegido é a redação, a seleção e a tradução.
+- Os mapas, as bandeiras e os dados de terceiros (OpenStreetMap, OCHA, Wikidata, Wikimedia Commons) mantêm as licenças indicadas acima e no «Sobre».

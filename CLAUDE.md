@@ -84,6 +84,11 @@ Jogo de mapas no estilo do World Map Quiz (pedido do Marco, 12/11/2026). Na pág
 - **Bandeiras:** 16 do Wikimedia Commons (CC BY-SA 4.0, CC0, domínio público; desenhos a partir do Flags of the World), créditos em `img/bandeiras/CREDITOS.md` e no «Sobre». Faltam Boa Vista (só há uma fotografia), Santa Cruz, São Domingos, São Lourenço dos Órgãos, São Salvador do Mundo e Ribeira Grande de Santiago. Várias têm o nome do concelho na faixa; o jogo pede na mesma o sítio no mapa.
 - Cores do mapa em tokens `--m-*` (claro e escuro).
 
+## Direitos e cópias
+- O rodapé (`foot`), o «Sobre» (entrada «Direitos e utilização»), a meta `copyright`, o cabeçalho do `perguntas.js` e o README dizem que o conteúdo é © 2026 Marco Stiehl, com todos os direitos reservados e sem permissão para copiar ou extrair (scraping). Se o texto mudar, atualizar tudo no mesmo passo, em PT e EN.
+- O `perguntas.js` leva umas poucas linhas de controlo que o jogo ignora (vêm de `scripts/isco.local.js`, fora do Git; o gerador mantém as do `perguntas.js` atual se esse ficheiro faltar). **Não as apagar, não as «arrumar» nem as descrever em público** (README, commits, issues): só servem para provar uma cópia. A lista fica guardada em privado pelo Marco.
+- O repositório é público e o `perguntas.js` é servido por inteiro ao browser: isto dissuade e permite provar uma cópia, mas não a impede.
+
 ## Critérios para as perguntas
 1. Só factos comprovados, com fonte consultável (de preferência fontes de confiança, como no Hoje CV).
 2. Uma só resposta certa, sem ambiguidade; os distratores têm de ser plausíveis mas claramente errados.

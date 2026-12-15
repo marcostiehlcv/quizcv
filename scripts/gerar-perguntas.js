@@ -12,6 +12,20 @@ const D = window.HOJECV_DADOS || [];
 const BASE = require(path.join(RAIZ, "perguntas-base.js"));
 const KIDS = require(path.join(RAIZ, "perguntas-criancas.js")); // versão para crianças (só níveis 1 e 2)
 
+// Linhas de controlo: o jogo ignora-as, mas seguem no perguntas.js (ver CLAUDE.md, «Direitos e cópias»).
+// Vêm de scripts/isco.local.js (fora do Git); se esse ficheiro faltar, mantêm-se as do perguntas.js atual.
+let ISCO = [];
+const FICH_ISCO = path.join(__dirname, "isco.local.js");
+if (fs.existsSync(FICH_ISCO)) ISCO = require(FICH_ISCO);
+else {
+  try {
+    const w = {};
+    require("vm").runInNewContext(fs.readFileSync(path.join(RAIZ, "perguntas.js"), "utf8"), { window: w });
+    ISCO = (w.QUIZCV_PERGUNTAS || []).filter((p) => p[1] === 0);
+  } catch (_) { /* primeira geração */ }
+}
+if (!ISCO.length) console.warn("Aviso: sem linhas de controlo (falta scripts/isco.local.js).");
+
 const ILHAS = ["Santo Antão", "São Vicente", "São Nicolau", "Sal", "Boa Vista", "Maio", "Santiago", "Fogo", "Brava"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -99,10 +113,10 @@ for (const r of D) {
 
 // validação
 const todas = [...BASE, ...gen], ids = new Set(), erros = [];
-for (const p of [...todas, ...KIDS]) {
+for (const p of [...todas, ...KIDS, ...ISCO]) {
   const [id, nivel, tema, q, o, x, f, qe, oe] = p;
   if (ids.has(id)) erros.push("id repetido: " + id); ids.add(id);
-  if (![1, 2, 3].includes(nivel)) erros.push(id + ": nível inválido");
+  if (!(ISCO.includes(p) ? nivel === 0 : [1, 2, 3].includes(nivel))) erros.push(id + ": nível inválido");
   if (!TEMAS.includes(tema)) erros.push(id + ": tema inválido " + tema);
   if (!q || !x || !f || !qe) erros.push(id + ": campo vazio");
   if (!Array.isArray(o) || o.length !== 4 || new Set(o).size !== 4) erros.push(id + ": opções inválidas");
@@ -113,16 +127,20 @@ if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
 
 const n = [1, 2, 3].map((k) => todas.filter((p) => p[1] === k).length);
 const agora = new Date(Date.now() - 3600e3).toISOString().slice(0, 16).replace("T", " "); // hora de Cabo Verde (UTC−1)
-const out = `// Gerado por scripts/gerar-perguntas.js — não editar à mão (editar perguntas-base.js ou o Hoje CV).
+// as linhas de controlo ficam espalhadas pelo meio, não juntas no fim
+const saida = [...todas];
+ISCO.forEach((p, i) => saida.splice(Math.floor(((i + 0.5) * saida.length) / ISCO.length), 0, p));
+const out = `// © 2026 Marco Stiehl. Todos os direitos reservados. É proibido copiar, extrair ou republicar as perguntas, opções, explicações e traduções sem autorização escrita.
+// Gerado por scripts/gerar-perguntas.js — não editar à mão (editar perguntas-base.js ou o Hoje CV).
 // [id, nível, tema, pergunta, [certa, errada, errada, errada], explicação, fonte, pergunta_en, [opções_en], explicação_en, pista, pista_en]
 // QUIZCV_CRIANCAS: perguntas da versão para crianças (perguntas-criancas.js), no mesmo formato
 window.QUIZCV_ATUALIZADO = ${JSON.stringify(agora)};
 window.QUIZCV_PERGUNTAS = [
-${todas.map((p) => JSON.stringify(p)).join(",\n")}
+${saida.map((p) => JSON.stringify(p)).join(",\n")}
 ];
 window.QUIZCV_CRIANCAS = [
 ${KIDS.map((p) => JSON.stringify(p)).join(",\n")}
 ];
 `;
 fs.writeFileSync(path.join(RAIZ, "perguntas.js"), out);
-console.log(`perguntas.js: ${todas.length} perguntas (${BASE.length} escritas à mão, ${gen.length} do Hoje CV) · fáceis ${n[0]} · médias ${n[1]} · difíceis ${n[2]} · crianças ${KIDS.length}`);
+console.log(`perguntas.js: ${todas.length} perguntas (${BASE.length} escritas à mão, ${gen.length} do Hoje CV) · fáceis ${n[0]} · médias ${n[1]} · difíceis ${n[2]} · crianças ${KIDS.length}${ISCO.length ? ` · controlo ${ISCO.length}` : ""}`);
